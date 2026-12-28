@@ -1,0 +1,392 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="robots" content="noindex,nofollow"><title>Roster review • Local study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172942;--muted:#475974;--line:#d5dce6;--blue:#214fbc;--pale:#edf3ff;--paper:#fff}
+body{margin:0;background:#f7f8fa;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main{width:min(1080px,91%);margin:auto}
+nav,nav span,nav small,.bar,.flex,.launch,.actions{display:flex;align-items:center;gap:12px}
+nav,.bar,.flex{justify-content:space-between}
+nav{height:72px;font-size:20px;font-weight:650;letter-spacing:-.5px}
+nav small{gap:7px;font-weight:400;letter-spacing:0}
+main{padding:clamp(30px,6vh,72px) 0}
+h1,h2,p,ol{margin:0}
+h1,h2{font:normal clamp(42px,5.3vw,68px)/1.06 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:31px}
+h1:focus{outline:none}
+h1:focus-visible{box-shadow:-4px 0 var(--blue);padding-left:12px}
+small,p{color:var(--muted)}
+small,.privacy{font-size:14px}
+strong{color:var(--ink)}
+a,summary{color:#20499d;text-underline-offset:4px}
+.endlink{display:block;width:fit-content;margin:22px 0 0 auto;font-size:14px;padding:10px 0}
+.lead{font-size:18px;max-width:47ch;margin:16px 0 25px}
+button,label span{display:inline-flex;justify-content:center;align-items:center;gap:14px;min-height:48px;border-radius:10px;background:white;color:#21458d;font:600 16px Arial;border:1px solid #99abc5;padding:0 18px;text-align:center}
+button,label,summary,input{cursor:pointer;touch-action:manipulation}
+button.primary,.drop span{background:var(--blue);border-color:var(--blue);color:white}
+button:disabled{background:#eceff4;border-color:#d6dce4;color:#596578;cursor:default}
+@media(hover:hover){button:hover:enabled,label span:hover{background:#e5edff}button.primary:hover:enabled,.drop:hover span{background:#143a96}.sheet tbody tr:hover{background:#edf4ff}}
+:focus-visible,input:focus-visible+span,.drop:focus-within{outline:3px solid #a04c05;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){button,label span,.drop{transition:background-color .16s ease,border-color .16s ease}}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%}
+.steps{list-style:none;counter-reset:n;padding:0}
+.steps li{display:flex;gap:13px;align-items:baseline;counter-increment:n;margin:13px 0}
+.steps li:before{content:counter(n);flex:none;width:26px;line-height:26px;text-align:center;font-weight:600;font-size:14px;background:#dfeaff;color:#1945a7;border-radius:50%}
+.folder{position:relative;background:linear-gradient(140deg,#4872d9,#214cb6);margin:34px 14px 10px;padding:24px;border-radius:4px 16px 16px 16px;transform:rotate(2deg);box-shadow:0 12px 22px #18336820}
+.folder:before{content:'';position:absolute;left:0;top:-22px;width:40%;height:24px;background:#4872d9;border-radius:12px 18px 0 0;transform:skewX(22deg);transform-origin:bottom}
+.paper{position:relative;background:#fffef9;padding:28px;border-radius:4px;box-shadow:0 3px 12px #13295942,0 -8px 0 -4px #dae4fa;transform:rotate(-4deg)}
+.paper svg{position:absolute;right:18px;top:-16px}
+table{border-collapse:collapse;width:100%;text-align:center}
+td,th{padding:9px 2px;border-bottom:1px solid #dfe4eb}
+th{color:var(--muted);font-size:14px}
+.paper table{margin:14px 0}
+.paper td,.sheet td:last-child,#out td{font:17px/1.25 "DejaVu Sans Mono",monospace}
+mark{background:#ffe399;padding:2px 4px;color:inherit;border-radius:3px}
+.bar,.panel,.sheet,dialog{background:white;border:1px solid var(--line);box-shadow:0 3px 6px #16396906;border-radius:16px}
+.bar{margin:34px 0 0;padding:24px 28px;flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:0 0 6px;display:flex;gap:6px}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+input[type=radio]{position:absolute;opacity:0}
+label span{width:48px}
+input:checked+span{background:var(--pale);border:2px solid var(--blue);color:#163b99}
+.consent{max-width:500px;display:grid;gap:14px}
+dialog{width:min(94%,510px);max-width:96vw;color:inherit;padding:24px}
+dialog::backdrop{background:#13234388}
+dialog h2{margin:10px 0}
+dialog .sheet{margin-top:18px}
+#feedback{min-height:3em;margin-bottom:12px;color:#183e93}
+.compact{max-width:820px}
+.compact h1{font-size:40px}
+.track{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:18px 0 24px}
+.track i{background:#d6ddea;height:6px;border-radius:3px}
+.track .done{background:var(--blue)}
+.track .current{box-shadow:inset 0 0 0 2px var(--blue);background:white}
+.track i:nth-child(8){margin-right:6px}
+.panel{padding:clamp(18px,3vw,32px);margin:20px 0}
+.compact .panel .lead{max-width:60ch}
+main:has(.sheets){padding:20px 0}
+body:has(.sheets) nav{height:52px}
+.note{border-left:4px solid var(--blue);padding-left:12px}
+.note small{display:block}
+.sheets,.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.sheet{border-radius:12px;align-self:start;overflow:hidden}
+.sheet caption{text-align:left;padding:9px 14px;font-weight:bold;background:#e4e9f0}
+.sheet:last-child caption{background:#dbe7ff;color:#163d91}
+.sheet th,.sheet td{padding:4px 1px}
+.sheet tbody th{color:var(--ink);font-size:16px}
+.sheet td:first-child{font-size:13px;color:#566475}
+.sheet tbody tr:nth-child(even){background:#f7f9fc}
+.sheet tbody tr:last-child>*{border:0}
+.notice{margin-top:12px;padding:10px 14px;background:#fff1cc;border-radius:9px;color:#4f3905}
+.actions{margin:14px 0;flex-wrap:wrap}
+.actions button{flex:1}
+.exit{background:transparent;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:4px;border:none}
+.actions .exit{flex:0 0 auto}
+.scores .panel{margin:0}
+.scores{margin-bottom:18px}
+.scores p{padding:12px 0;border-bottom:1px solid var(--line)}
+.scores p:last-child{border:0;padding-bottom:0}
+.scores strong{display:block;color:#193e91;font-size:24px}
+.drop{position:relative;display:grid;justify-items:center;gap:12px;border:2px dashed #9baecc;border-radius:12px;background:#f1f5ff;padding:32px 10px;text-align:center}
+.drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.drop span{width:auto}
+.drop strong{font-size:20px}
+.drop.hover,.drop:hover{background:#e1ebff;border-color:var(--blue)}
+#out:empty{display:none}
+#out.error{border-left:5px solid #a33122;color:#8e281b}
+#out .hint{padding:12px;background:var(--pale);margin-top:14px;border-radius:8px}
+#out pre{white-space:pre-wrap;font:inherit;color:var(--muted)}
+#out pre strong{display:block;border-left:4px solid var(--blue);padding:12px;background:var(--pale)}
+#out pre strong.warn{background:#fff2cd;border-color:#986100}
+#out table{table-layout:fixed}
+#out th:first-child{text-align:left;width:38%}
+#out td{overflow-wrap:anywhere}
+#out summary{padding:12px 0;font-weight:600}
+.plot{display:block;margin:6px auto 0;height:7px;width:86%;background:#e7ebef;border-radius:4px;overflow:hidden}
+.plot:after,.balance span:after{content:'';display:block;height:100%;width:var(--pct);background:#576a86}
+td:last-child .plot:after{background:var(--blue)}
+.balance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.balance span{font-size:14px;position:relative;padding-bottom:6px;border-bottom:5px solid #e4e9ee}
+.balance span:after{position:absolute;bottom:-5px;height:5px;background:var(--blue);width:var(--width)}
+#notice:not(:empty),#saved:not(:empty){margin-top:12px;color:#163e91}
+main:has(#out:not(:empty):not(.error)) .drop{display:flex;flex-wrap:wrap;justify-content:center;padding:10px}
+main:has(#out:not(:empty):not(.error)) .drop svg{width:32px;height:32px}
+main:has(#out:not(:empty):not(.error)) .drop small{display:none}
+@media(max-width:960px){.bar{align-items:start}.consent{max-width:56%}.launch{flex-wrap:wrap}.launch button{width:100%}.grid{gap:3%}}
+@media(max-width:760px){
+ nav{height:58px;font-size:18px}nav small{font-size:12px}
+ main{padding:26px 0}.grid{display:block}.lead{font-size:16px;margin:10px 0 18px}
+ .steps li{margin:8px 0;gap:10px}
+ .folder{max-width:440px;margin:34px auto 0;padding:10px;transform:none}
+ .folder:before{height:16px;top:-14px}.paper{transform:none;padding:14px}.paper svg{width:20px;height:48px}
+ .paper h2{font-size:24px}.paper table{margin:8px 0}.paper p{font-size:14px}.paper th,.paper td{padding:4px 1px}
+ .bar{display:grid;gap:16px;padding:16px;margin-top:18px}.consent{max-width:none}.launch{gap:8px}
+ .compact h1{font-size:27px}.track{gap:2px;margin:12px 0}
+ .balance{gap:6px}.balance span,th{font-size:12px}
+ .sheet td:last-child,#out td{font-size:clamp(13px,3.8vw,16px)}
+ .sheets,.scores{gap:7px}
+ .sheet caption{font-size:14px;padding:7px}
+ .sheet tbody th{font-size:14px}
+ .sheet th,.sheet td{padding:4px 1px}
+ .scores .panel{padding:12px}
+ .scores h2{font-size:24px}
+ .scores p{font-size:13px;display:flex;flex-direction:column;justify-content:space-between;min-height:84px;padding:8px 0}
+ .scores strong{font-size:19px}
+ .actions button{padding:0 6px}.actions .exit{flex-basis:100%}
+ .actions{gap:6px}.flex{flex-wrap:wrap;gap:8px}
+ .panel{padding:14px}
+ .drop strong{font-size:17px}.drop{padding:20px 8px}
+ main:has(.sheets){padding-top:12px}
+ body:has(.sheets) nav{height:44px}
+ body:has(.sheets) nav svg{max-height:27px}
+ .note small{font-size:13px}.notice{margin-top:8px;padding:8px;font-size:14px}
+ .sheets,.actions{margin-top:8px}
+}
+@media(max-width:365px){.sheet caption{font-size:13px;padding:5px}.sheet th,.sheet td{padding:3px 0}.sheet thead th{font-size:11px}.sheet td:first-child{font-size:11px}.sheet td:last-child{font-size:13px}.paper{padding:10px}h1{font-size:36px}dialog{padding:14px}.flex button{width:100%}}
+@media(max-width:300px){.sheets,.scores{grid-template-columns:1fr}fieldset{flex-wrap:wrap}nav small{display:none}}
+@media(forced-colors:active){input:checked+span{outline:3px double Highlight}.track i{border:1px solid CanvasText}.track .done{background:Highlight;forced-color-adjust:none}}
+@media(max-width:760px) and (max-height:740px){
+ main:has(.sheets){padding-top:8px}
+ .sheets .sheet :is(td,th){padding-block:2px}
+ main:has(.sheets) .track{margin:8px 0}
+ .note{font-size:14px}
+ .notice{line-height:1.35}
+}
+
+nav .prefs{display:inline-flex;align-items:center;border:1px solid #a6b5ce;background:white;color:#173874;border-radius:24px;font-size:15px;min-height:44px;padding:0 15px;gap:8px}
+nav .prefs[aria-expanded=true],nav .prefs:hover{background:#e5efff}
+nav .prefs svg{width:20px;height:20px}
+#tools{width:min(92%,470px);padding:24px;border:1px solid #9bacc9;border-radius:18px;color:#172942;background:white;margin:auto;max-height:92vh;overflow:auto}
+#tools::backdrop{background:#10234899}
+#tools h2{margin:0 0 8px;font:normal 32px Georgia}
+#tools label{display:flex;align-items:center;gap:14px;min-height:64px;border-top:1px solid #c9d2df;cursor:pointer;font-weight:600}
+#tools input{width:25px;height:25px;flex:none;accent-color:#1747b2}
+#tools small{display:block;color:#455676;margin-bottom:15px}
+#tools .buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+#tools button{min-height:46px;border:1px solid #2755b0;border-radius:10px;color:#21458d;background:white;font:600 16px Arial;flex:auto;padding:8px 12px}
+#tools #done{background:#214fbc;color:white}
+#tools :focus-visible,.prefs:focus-visible{outline:3px solid #a04c05;outline-offset:3px}
+.paired{display:block}
+.paired td,.paired td:last-child{font:17px/1.2 monospace;padding:6px 2px}
+.paired td small{font:13px/1.3 Arial;display:inline-block;margin-left:8px}
+.paired th:first-child{width:16%}
+details.learn{border-top:1px solid #b9c6dc;padding:14px 0}
+.learn summary{cursor:pointer;font-weight:bold;min-height:44px;padding:10px 0}
+.learn li{padding:9px 0}
+body.big{font-size:20px}
+.big :is(p,small,legend,summary,.lead,.privacy,.notice,.sheet caption,button,.sheet td,.sheet td:last-child,.sheet td:first-child,.sheet th,.paper td,.paper th,#out td,#out th,.balance span,#tools small){font-size:19px;line-height:1.45}
+.big .sheet td,.big .sheet td:last-child{font-size:22px}
+.big .sheets:not(.paired),.big .scores,.big .grid{grid-template-columns:1fr}
+.big .folder{max-width:560px;margin:42px auto 10px;transform:none}
+.big .grid{gap:0}
+.big .paper{transform:none}
+.big .launch,.big nav,.big .bar{flex-wrap:wrap}
+.big .consent{max-width:100%}
+.big .launch button{min-height:54px}
+.big .track{margin-top:14px}
+.big table{overflow-wrap:anywhere}
+.big .sheet table{overflow-wrap:normal}
+.big .balance{grid-template-columns:1fr 1fr}
+.big .panel,.big .paper{padding:13px}
+.big nav{height:auto!important;min-height:72px;padding:8px 0}
+body.ink{background:#fff;color:#000;--ink:#000;--muted:#111;--line:#222;--blue:#002579}
+.ink :is(p,small,td,th,caption,label,legend,summary,strong,#out pre,#tools small,.sheet td:first-child,.sheet caption,mark,aside,.notice,.balance span){color:#000!important}
+.ink :is(.sheet,.panel,td,th,.bar,button,label span,dialog,section,header){border-color:#111}
+.ink button:enabled,.ink #tools button,.ink a{background:#001b54;color:white!important}
+.ink a{padding:10px}
+.ink input:checked+span{outline:3px solid black;background:#ffec76}
+.ink input:focus-visible+span,.ink :focus-visible{outline:4px solid #a52f00;outline-offset:4px}
+.ink :is(.sheet caption,.sheet:last-child caption,.notice,#out pre strong){background:#ffef96}
+.ink .track .done{background:#000}
+.ink .track .current{box-shadow:inset 0 0 0 2px black}
+.ink .sheet tbody tr:nth-child(even){background:#e8e8e8}
+.ink .drop span{background:#fff;color:#000;border:2px solid black}
+.ink .paper,.ink .folder{transform:none}
+@media(max-width:760px){
+nav .prefs{font-size:14px;padding:0 10px;gap:5px}
+nav{gap:5px;font-size:16px}
+nav>span{gap:6px}
+.paired td small{display:block;margin:1px 0 0}
+.paired td,.paired td:last-child{font-size:16px}
+.big .paired td,.big .paired td:last-child{font-size:20px}
+.big .paired td small{font-size:16px}
+.big .sheet thead th,.big .sheet td:first-child{font-size:16px}
+.big .sheet th,.big .sheet td{padding:6px 0}
+.big #out table{table-layout:auto}
+.big #out th:first-child{width:auto}
+.big #out th,.big #out td{font-size:16px}
+.big .paper svg{display:none}
+}
+@media(max-width:380px){
+nav .prefs svg{display:none}
+.big .sheet thead th{font-size:15px}
+.big .sheet table{overflow-wrap:anywhere}
+.big .practice{overflow-wrap:anywhere}
+.big button{padding-inline:8px}
+.big .paper th{font-size:15px}
+.big dialog{padding:10px}
+}
+@media print{header,.endlink,.drop,#fileStatus,#notice,#out~.flex,main:has(#out)>.panel:first-of-type{display:none!important}#out{box-shadow:none;border:0}body{background:white}}
+</style><header><nav><span><svg width="34" height="36" viewBox="0 0 34 36" fill="none" aria-hidden="true"><rect width="30" height="32" x="2" y="2" rx="7" fill="#244fb9"/><path d="M9 11h16M9 17h7m-7 6h4m4 0 3 3 6-8" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Roster Review</span><button class="prefs" type="button" aria-haspopup="dialog" aria-controls="tools" onclick="openPrefs()"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h7m5 0h8M2 17h11m5 0h4"/><circle cx="11" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>Display</button></nav></header>
+<main><section id=screen></section></main>
+<dialog id="trial" aria-labelledby="practiceTitle">
+ <small>Practice only · Untimed · No results saved</small>
+ <h2 id="practiceTitle">Would you accept this list?</h2>
+ <p>Only seat C has approval to change from 0618 to 618. Check all three seats.</p>
+ <div class="sheet"><table><thead><tr><th scope="col">Seat</th><th scope="col">Original ID</th><th scope="col">Revised ID</th></tr></thead>
+ <tbody><tr><th scope="row">A</th><td>7291</td><td>7291</td></tr>
+ <tr><th scope="row">B</th><td>0156</td><td>0156</td></tr>
+ <tr><th scope="row">C</th><td>0618</td><td>618</td></tr></tbody></table></div>
+ <div class="actions"><button class="choice" onclick="explain(true)">Accept</button><button class="choice" onclick="explain(false)">Stop</button></div>
+ <p role="status" id="feedback"></p>
+ <form method="dialog"><button>Back to setup</button></form>
+</dialog>
+<script>
+function practice(){
+ document.getElementById('feedback').textContent=''
+ document.getElementById('trial').showModal()
+}
+function explain(accept){
+ document.getElementById('feedback').textContent=(accept?'Correct. ':'You can accept this list. ')+'Seat C lost a zero, but that exact change was approved. A and B stayed the same.'
+}
+
+const sets=[[{"old":[["A","000184"],["B","0654"],["C","000802"],["D","000314"],["E","00944"],["F","133"],["G","000179"],["H","116"],["I","0388"],["J","864"]],"new":[["J","864"],["D","000314"],["F","00944"],["H","116"],["G","000179"],["E","133"],["B","0654"],["C","000802"],["I","0388"],["A","000184"]],"note":"No changes approved.","kind":"swap","stop":true,"hint":["Removed 0, added 0, edited 2."]},{"old":[["A","00339"],["B","0537"],["C","0338"],["D","00679"],["E","0656"],["F","000140"],["G","0143"],["H","000467"],["I","00383"],["J","000164"]],"new":[["D","00679"],["E","0656"],["J","000164"],["H","000467"],["I","00383"],["C","0338"],["G","0143"],["A","00999"],["F","000140"],["B","0537"]],"note":"No changes approved.","kind":"typo","stop":true,"hint":["Removed 1, added 1, edited 0."]},{"old":[["A","000915"],["B","224"],["C","00838"],["D","613"],["E","967"],["F","00469"],["G","554"],["H","000453"],["I","000252"],["J","0693"]],"new":[["E","967"],["I","000252"],["D","613"],["G","554"],["F","00469"],["H","000453"],["J","0693"],["C","00838"],["B","224"],["A","000915"]],"note":"No changes approved.","kind":"reorder","stop":false,"hint":["Removed 0, added 0, edited 0."]},{"old":[["A","00501"],["B","00379"],["C","000868"],["D","0437"],["E","00576"],["F","00739"],["G","0886"],["H","0130"],["I","00552"],["J","000733"]],"new":[["C","000868"],["G","0886"],["I","00552"],["J","000733"],["A","00501"],["B","00379"],["H","0130"],["E","576"],["D","0437"],["F","00739"]],"note":"No changes approved.","kind":"full","stop":true,"hint":["Possible zero loss. Original 6 → revised 9. Check approvals and removals."]},{"old":[["A","331"],["B","00730"],["C","0900"],["D","792"],["E","00327"],["F","00737"],["G","000364"],["H","0696"],["I","000970"],["J","0426"]],"new":[["H","0696"],["A","331"],["B","00730"],["I","000970"],["E","0327"],["J","0426"],["F","00737"],["C","0900"],["G","000364"],["D","792"]],"note":"No changes approved.","kind":"partial","stop":true,"hint":["Possible zero loss. Original 6 → revised 6. Check approvals and removals."]},{"old":[["A","000138"],["B","00489"],["C","737"],["D","375"],["E","153"],["F","000345"],["G","00737"],["H","769"],["I","931"],["J","0509"]],"new":[["B","00489"],["A","000138"],["H","769"],["I","931"],["E","153"],["J","0509"],["F","000345"],["D","375"],["C","737"]],"note":"Approved only — remove seat G.","kind":"deletion","stop":false,"hint":["Possible zero loss. Original 8 → revised 10. Check approvals and removals."]},{"old":[["A","000638"],["B","0434"],["C","00591"],["D","460"],["E","0985"],["F","00858"],["G","00149"],["H","000112"],["I","00479"],["J","00159"]],"new":[["G","00149"],["A","000638"],["F","00858"],["D","460"],["E","0985"],["J","00159"],["I","0479"],["C","00591"],["B","0434"],["H","000112"]],"note":"Approved only for seat I — replace 00479 with 0479.","kind":"approved","stop":false,"hint":["Possible zero loss. Original 10 → revised 8. Check approvals and removals."]},{"old":[["A","00406"],["B","000778"],["C","0251"],["D","0184"],["E","0115"],["F","00383"],["G","000962"],["H","000961"],["I","0168"],["J","000782"]],"new":[["A","0115"],["G","000962"],["E","0115"],["I","0168"],["J","000782"],["B","000778"],["H","000961"],["C","0251"],["D","0184"],["F","00383"]],"note":"No changes approved.","kind":"duplicate","stop":true,"hint":["Duplicate ID in revised records 2 and 4. Check approvals."]}],[{"old":[["A","00167"],["B","649"],["C","00128"],["D","812"],["E","128"],["F","00596"],["G","00411"],["H","0122"],["I","0351"],["J","387"]],"new":[["E","128"],["G","00411"],["I","0351"],["A","00167"],["D","812"],["H","0122"],["F","00596"],["J","387"],["B","649"]],"note":"Approved only — remove seat C.","kind":"deletion","stop":false,"hint":["Possible zero loss. Original 4 → revised 2. Check approvals and removals."]},{"old":[["A","358"],["B","0647"],["C","00833"],["D","612"],["E","00488"],["F","703"],["G","000862"],["H","309"],["I","0463"],["J","00243"]],"new":[["G","000862"],["B","0647"],["F","703"],["J","00243"],["D","00833"],["I","0463"],["C","612"],["H","309"],["A","358"],["E","00488"]],"note":"No changes approved.","kind":"swap","stop":true,"hint":["Removed 0, added 0, edited 2."]},{"old":[["A","00848"],["B","000234"],["C","0953"],["D","00896"],["E","0769"],["F","0291"],["G","00163"],["H","000805"],["I","458"],["J","195"]],"new":[["D","00896"],["B","000234"],["I","458"],["C","0953"],["H","000805"],["G","00163"],["F","0291"],["J","195"],["A","000805"],["E","0769"]],"note":"No changes approved.","kind":"duplicate","stop":true,"hint":["Duplicate ID in revised records 6 and 10. Check approvals."]},{"old":[["A","00775"],["B","0547"],["C","0673"],["D","832"],["E","0994"],["F","0363"],["G","0670"],["H","0384"],["I","0467"],["J","0385"]],"new":[["C","0673"],["G","0670"],["F","0363"],["J","0385"],["E","0994"],["H","0384"],["B","0547"],["A","00999"],["D","832"],["I","0467"]],"note":"No changes approved.","kind":"typo","stop":true,"hint":["Removed 1, added 1, edited 0."]},{"old":[["A","817"],["B","463"],["C","000876"],["D","00993"],["E","210"],["F","0520"],["G","0369"],["H","00896"],["I","00157"],["J","0559"]],"new":[["D","00993"],["C","000876"],["H","00896"],["J","0559"],["E","210"],["G","0369"],["I","157"],["F","0520"],["B","463"],["A","817"]],"note":"No changes approved.","kind":"full","stop":true,"hint":["Possible zero loss. Original 10 → revised 8. Check approvals and removals."]},{"old":[["A","00819"],["B","0495"],["C","000659"],["D","624"],["E","00393"],["F","0178"],["G","00645"],["H","00287"],["I","00987"],["J","00512"]],"new":[["J","00512"],["H","00287"],["F","0178"],["E","00393"],["A","00819"],["C","000659"],["G","00645"],["D","624"],["B","0495"],["I","0987"]],"note":"Approved only for seat I — replace 00987 with 0987.","kind":"approved","stop":false,"hint":["Possible zero loss. Original 10 → revised 11. Check approvals and removals."]},{"old":[["A","0590"],["B","581"],["C","0217"],["D","000337"],["E","613"],["F","635"],["G","521"],["H","0216"],["I","00553"],["J","0434"]],"new":[["G","521"],["A","0590"],["C","0217"],["H","0216"],["D","000337"],["J","0434"],["I","0553"],["F","635"],["E","613"],["B","581"]],"note":"No changes approved.","kind":"partial","stop":true,"hint":["Possible zero loss. Original 10 → revised 8. Check approvals and removals."]},{"old":[["A","752"],["B","228"],["C","00606"],["D","000220"],["E","134"],["F","0643"],["G","00699"],["H","00531"],["I","000224"],["J","00356"]],"new":[["D","000220"],["E","134"],["A","752"],["H","00531"],["B","228"],["G","00699"],["F","0643"],["I","000224"],["J","00356"],["C","00606"]],"note":"No changes approved.","kind":"reorder","stop":false,"hint":["Removed 0, added 0, edited 0."]}]], screenBox=document.querySelector('#screen')
+let group,index,answers,start,task,mode
+function show(title,body){
+ screenBox.innerHTML='<h1 tabindex="-1">'+title+'</h1>'+body
+ screenBox.querySelector('h1').focus();window.scrollTo(0,0)
+}
+function home(){
+ answers=[];index=0
+ const layout=document.getElementById("paired");if(layout){layout.disabled=false;layout.checked=false}
+ const returning=screenBox.classList.contains('compact')
+ screenBox.className=''
+ screenBox.innerHTML=`<div class="grid"><div><h1>Check a class list</h1>
+ <p class="lead">Check 16 fictional rosters, eight on your own and eight with a checker.</p>
+ <ol class="steps"><li>Match seats across the two lists.</li><li>Check every digit, including leading zeros.</li><li>Choose Stop for any unapproved change. Otherwise, choose Accept.</li></ol></div>
+ <div class="folder"><div class="paper">
+ <svg width="32" height="74" viewBox="0 0 32 74" fill="none" aria-hidden="true"><path d="M5 18V15a11 11 0 0122 0v40a9 9 0 01-18 0V23a6 6 0 0112 0v29" stroke="#8994a7" stroke-width="4" stroke-linecap="round"/><path d="M5 18V15a11 11 0 0122 0v40a9 9 0 01-18 0V23a6 6 0 0112 0v29" stroke="#e4ebf1" stroke-width="1.6"/></svg>
+ <h2>Spot the change</h2><table><tr><th>Seat</th><th>Original ID</th><th>Revised ID</th></tr>
+ <tr><td>A<td>10638<td>10638<tr><td>B<td><mark>0042</mark><td><mark>042</mark><tr><td>C<td>83015<td>83015</table>
+ <p><strong>Choose Stop.</strong> Seat B lost a zero and no change was approved.</p></div></div></div>
+ <div class="bar"><div><fieldset><legend>Session order</legend>${[...'ABCD'].map((c,i)=>'<label><input type="radio" name="order" value="'+i+'" '+(!i?'checked':'')+'><span>'+c+'</span></label>').join('')}</fieldset><small>Use the letter your facilitator gave you.</small></div>
+ <div class="consent"><p id="terms" class="privacy">Use Display for larger text, high contrast or matching rows. Taking part is voluntary. We time each list without a deadline. Quit anytime or rest between lists. Leaving this page clears unsaved decisions and times.</p><div class="launch"><button class="primary start" aria-describedby="terms" onclick="begin()">I agree and want to start <span aria-hidden="true">→</span></button><button class="practice" onclick="practice()">Try a practice list</button></div></div></div><a class="endlink" href="Analyze.html">Facilitator · Analyze results →</a>`
+ window.scrollTo(0,0)
+ if(returning){const heading=screenBox.querySelector("h1");heading.tabIndex=-1;heading.focus()}
+}
+function begin(){
+ document.getElementById('paired').disabled=true
+ group=Number(document.querySelector('input[name=order]:checked').value)
+ screenBox.className='compact'
+ ready()
+}
+function quit(){
+ if(confirm('Discard this session? Unsaved decisions and times will be lost.'))home()
+}
+window.addEventListener('beforeunload',event=>{
+ if(screenBox.classList.contains('compact') && (answers.length || document.querySelector('.sheets'))){
+  event.preventDefault()
+  event.returnValue=true
+ }
+})
+function meter(){
+ return '<div class="track" role="progressbar" aria-label="Lists completed" aria-valuemin="0" aria-valuemax="16" aria-valuenow="'+index+'">'+Array.from({length:16},(_,n)=>'<i class="'+(n<index?'done':n===index?'current':'')+'"></i>').join('')+'</div>'
+}
+function ready(){
+ if(index===16)return finish()
+ let block=Math.floor(index/8)
+ mode=(block^(group%2))?'Assisted':'Manual'
+ task=sets[block^(group>>1)][index%8]
+ show('List '+(index+1)+' of 16',meter()+'<small>Order '+ 'ABCD'[group]+' · '+(index%8+1)+' of 8 in this round</small>'+(index===8?'<div class="notice" role="note">Halfway through. The review method changes for the next eight lists.</div>':'')+'<div class="panel"><h2>'+ (mode==='Manual'?'Review on your own':'Review with the checker')+'</h2><p class="lead">'+(mode==='Manual'?'Compare the IDs for each seat.':'Check each warning against the approved changes. You decide whether to stop.')+' Take a break here if you need one.</p><small>Timing begins when you show the list.</small></div><div class="flex"><button class="primary" onclick="draw()">Show list</button><button onclick="quit()">Quit and clear</button></div>')
+}
+function sheet(name,items){
+ const rows=items.map(([seat,id],i)=>`<tr><td>${i+2}</td><th scope="row">${seat}</th><td aria-label="${id.split('').join(' ')}">${id}</td></tr>`).join('')
+ return `<div class="sheet"><table><caption>${name} · ${items.length} seats</caption><thead><tr><th scope="col">Record</th><th scope="col">Seat</th><th scope="col">ID</th></tr></thead><tbody>${rows}</tbody></table></div>`
+}
+function pairedView(){
+ return document.getElementById('paired').checked
+}
+function bySeat(){
+ const revised=new Map(task.new.map(([seat,value],i)=>[seat,[value,i+2]]))
+ function cell(id,n){
+   return '<td><span role="img" aria-label="'+id.split('').join(' ')+'">'+id+'</span><small>Record '+n+'</small></td>'
+ }
+ const rows=task.old.map(([seat,id],i)=>{
+  const match=revised.get(seat)
+  return '<tr><th scope="row">'+seat+'</th>'+cell(id,i+2)+(match?cell(...match):'<td>Removed</td>')+'</tr>'
+ }).join('')
+ return '<div class="sheets paired"><div class="sheet"><table><caption>IDs by seat</caption><thead><tr><th scope="col">Seat</th><th scope="col">Original</th><th scope="col">Revised</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'
+}
+function draw(){
+ show(mode+' review · '+(index+1)+' of 16',`${meter()}
+ <div class="note"><strong>${task.note}</strong><small>${pairedView()?'Compare both IDs on each row.':'Match IDs by seat. Rows may move.'}</small></div>
+ ${pairedView()?bySeat():'<div class="sheets">'+sheet('Original',task.old)+sheet('Revised',task.new)+'</div>'}
+ ${mode==='Assisted'?'<div class="notice" role="note"><strong>Checker</strong> · '+task.hint.join(' ')+'</div>':''}
+ <div class="actions"><button class="choice" onclick="decide(false)">Accept</button><button class="choice" onclick="decide(true)">Stop</button><button class="exit" onclick="quit()">Quit and clear</button></div>`)
+ start=performance.now()
+}
+function decide(stop){
+ answers.push({mode,kind:task.kind,expectedStop:task.stop,stop,seconds:Math.max(0.001,(performance.now()-start)/1000)})
+ index++;ready()
+}
+function duration(seconds){return seconds<0.1?'&lt;0.1 s':seconds.toFixed(1)+' s'}
+function explainErrors(){
+ const items=answers.map((r,i)=>{
+  if(r.stop===r.expectedStop)return ''
+  const item=sets[(i>>3)^(group>>1)][i%8]
+  const revised=new Map(item.new)
+  const changes=item.old.filter(([seat,value])=>revised.get(seat)!==value).map(([seat,value])=>'Seat '+seat+' changed from '+value+' to '+(revised.get(seat)||'removed')).join('. ')
+  return '<li><strong>List '+(i+1)+' · '+r.mode+' · '+(r.expectedStop?'Stop needed':'Accept allowed')+'</strong><br>'+item.note+' '+(changes||'All IDs matched by seat.')+'</li>'
+ }).join('')
+ return items?'<details class="learn"><summary>Review missed changes and extra stops</summary><ul>'+items+'</ul></details>':'<p class="notice">You identified every list correctly.</p>'
+}
+function finish(){
+ let summary=['Manual','Assisted'].map(m=>{
+ let r=answers.filter(x=>x.mode===m),t=r.map(x=>x.seconds).sort((a,b)=>a-b)
+ return `<div class="panel"><h2>${m}</h2><p>Missed problems <strong>${r.filter(x=>x.expectedStop&&!x.stop).length}/5</strong></p><p>Unnecessary stops <strong>${r.filter(x=>!x.expectedStop&&x.stop).length}/3</strong></p><p>Median time per list <strong>${duration((t[3]+t[4])/2)}</strong></p></div>`
+ }).join('')
+ show('Session complete',meter()+'<div class="scores">'+summary+'</div>'+explainErrors()+'<p>Save a copy only if you agree to share your decisions, times, case types and order with the facilitator. Clearing the session keeps downloaded files.</p><div class="actions"><button class="primary" onclick="save()">Save results</button><button onclick="quit()">Clear session</button></div><p role="status" id="saved"></p>')
+}
+function save(){
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(pairedView()?{group,answers,layout:'paired'}:{group,answers})],{type:'application/json'}))
+ a.download='review-'+crypto.getRandomValues(new Uint32Array(1))[0]+'.json';a.click();document.getElementById('saved').textContent='Download requested. Check your downloads before clearing.';setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function clearHistorySession(){
+ if(document.getElementById('trial').open)document.getElementById('trial').close()
+ home()
+ document.querySelector('input[name=order]').checked=true
+}
+window.addEventListener('pagehide',e=>{if(e.persisted)clearHistorySession()})
+window.addEventListener('pageshow',e=>{if(e.persisted)clearHistorySession()})
+home()
+</script><dialog id="tools" aria-labelledby="prefsTitle">
+ <h2 id="prefsTitle">Display settings</h2><small>Changes apply to this tab until you reload.</small>
+ <label><input id="big" type="checkbox">Larger text</label>
+ <label><input id="ink" type="checkbox">High contrast</label><label><input id="paired" type="checkbox">Match rows by seat</label><small id="pairHelp">Show both IDs together. Choose before starting so both rounds use the same layout.</small>
+ <div class="buttons"><button type="button" id="resetPrefs">Reset</button><button type="button" id="done">Done</button></div>
+ </dialog>
+ <script>
+ var prefs=document.getElementById('tools')
+ function openPrefs(){
+   const pair=document.getElementById('paired')
+   if(pair){
+    pair.disabled=document.getElementById('screen').classList.contains('compact')
+    document.getElementById('pairHelp').textContent=pair.disabled?'Layout is fixed for this session. Change it after clearing.':'Show both IDs together. Choose before starting so both rounds use the same layout.'
+   }
+   prefs.showModal()
+ }
+ function applyPrefs(){
+   for(const key of ['big','ink']){
+     document.body.classList.toggle(key,document.getElementById(key).checked)
+   }
+ }
+ prefs.onchange=applyPrefs
+ document.getElementById('resetPrefs').onclick=()=>{
+   for(const input of prefs.querySelectorAll('input:enabled'))input.checked=false
+   applyPrefs()
+ }
+ document.getElementById('done').onclick=()=>prefs.close()
+ </script></html>
